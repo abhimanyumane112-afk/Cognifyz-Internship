@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Registration</title>
+</head>
+<body style="font-family:system-ui,sans-serif;background:#f4f6fb;margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;">
+
+  <div style="background:#fff;width:100%;max-width:440px;padding:1.5rem 2rem;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.1);">
+    <h1 style="text-align:center;margin-top:0;color:#1c2333;">Course Registration</h1>
+
+    <% if (success) { %>
+      <div style="background:#d3f9d8;color:#2b8a3e;padding:.7rem 1rem;border-radius:6px;margin-bottom:1rem;"><%= success %></div>
+    <% } %>
+
+    <!-- Server-side errors -->
+    <% if (errors.length > 0) { %>
+      <div style="background:#ffe3e3;color:#a61e1e;padding:.7rem 1rem;border-radius:6px;margin-bottom:1rem;">
+        <strong>Server validation failed:</strong>
+        <ul style="margin:.4rem 0 0;padding-left:1.2rem;">
+          <% errors.forEach(e => { %><li><%= e %></li><% }) %>
+        </ul>
+      </div>
+    <% } %>
+
+    <!-- Client-side errors (filled by JavaScript) -->
+    <div id="clientErrors" style="display:none;background:#fff3bf;color:#7f5f00;padding:.7rem 1rem;border-radius:6px;margin-bottom:1rem;"></div>
+
+    <form id="regForm" action="/register" method="POST" onsubmit="return validateForm()" novalidate>
+
+      <label style="display:block;margin-top:1rem;font-weight:600;">Full Name</label>
+      <input id="name" type="text" name="name" value="<%= values.name || '' %>" oninput="liveCheck(this)"
+             style="width:100%;padding:.5rem;margin-top:.3rem;border:2px solid #c5cbd8;border-radius:6px;box-sizing:border-box;font:inherit;">
+
+      <label style="display:block;margin-top:1rem;font-weight:600;">Email</label>
+      <input id="email" type="text" name="email" value="<%= values.email || '' %>" oninput="liveCheck(this)"
+             style="width:100%;padding:.5rem;margin-top:.3rem;border:2px solid #c5cbd8;border-radius:6px;box-sizing:border-box;font:inherit;">
+
+      <label style="display:block;margin-top:1rem;font-weight:600;">Phone (10 digits)</label>
+      <input id="phone" type="text" name="phone" value="<%= values.phone || '' %>" maxlength="10" oninput="liveCheck(this)"
+             style="width:100%;padding:.5rem;margin-top:.3rem;border:2px solid #c5cbd8;border-radius:6px;box-sizing:border-box;font:inherit;">
+
+      <label style="display:block;margin-top:1rem;font-weight:600;">Age</label>
+      <input id="age" type="text" name="age" value="<%= values.age || '' %>" oninput="liveCheck(this)"
+             style="width:100%;padding:.5rem;margin-top:.3rem;border:2px solid #c5cbd8;border-radius:6px;box-sizing:border-box;font:inherit;">
+
+      <label style="display:block;margin-top:1rem;font-weight:600;">Course</label>
+      <select id="course" name="course"
+              style="width:100%;padding:.5rem;margin-top:.3rem;border:2px solid #c5cbd8;border-radius:6px;box-sizing:border-box;font:inherit;">
+        <option value="">-- Select --</option>
+        <% courses.forEach(c => { %>
+          <option value="<%= c %>" <%= values.course === c ? 'selected' : '' %>><%= c %></option>
+        <% }) %>
+      </select>
+
+      <label style="display:block;margin-top:1rem;">
+        <input id="terms" type="checkbox" name="terms"> I accept the terms and conditions
+      </label>
+
+      <button type="submit"
+              style="margin-top:1.2rem;width:100%;padding:.7rem;background:#3b5bdb;color:#fff;border:0;border-radius:6px;font:inherit;cursor:pointer;"
+              onmouseover="this.style.background='#2f4ac0'" onmouseout="this.style.background='#3b5bdb'">Register</button>
+    </form>
+
+    <p style="text-align:center;margin-top:1rem;"><a href="/users" style="color:#3b5bdb;">View registered users</a></p>
+  </div>
+
+  <script>
+    // Rules shared by live checking and submit checking
+    var rules = {
+      name:  function (v) { return /^[A-Za-z ]{2,50}$/.test(v.trim()); },
+      email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); },
+      phone: function (v) { return /^[6-9]\d{9}$/.test(v.trim()); },
+      age:   function (v) { var n = Number(v); return v.trim() !== '' && Number.isInteger(n) && n >= 16 && n <= 100; }
+    };
+
+    // Turn the border green or red while typing
+    function liveCheck(input) {
+      var ok = rules[input.name](input.value);
+      input.style.borderColor = input.value === '' ? '#c5cbd8' : (ok ? '#2b8a3e' : '#e03131');
+    }
+
+    function validateForm() {
+      var f = document.getElementById('regForm');
+      var errs = [];
+      if (!rules.name(f.name.value))   errs.push('Name: 2-50 letters only.');
+      if (!rules.email(f.email.value)) errs.push('Email: enter a valid email.');
+      if (!rules.phone(f.phone.value)) errs.push('Phone: 10 digits starting with 6-9.');
+      if (!rules.age(f.age.value))     errs.push('Age: a number between 16 and 100.');
+      if (f.course.value === '')       errs.push('Course: please select one.');
+      if (!f.terms.checked)            errs.push('You must accept the terms.');
+
+      var box = document.getElementById('clientErrors');
+      box.innerHTML = '';
+      if (errs.length > 0) {
+        errs.forEach(function (msg) {
+          var p = document.createElement('div');
+          p.textContent = msg;           // textContent keeps it safe from HTML injection
+          box.appendChild(p);
+        });
+        box.style.display = 'block';
+        return false;                    // stop the form from being sent
+      }
+      box.style.display = 'none';
+      return true;                       // send to server
+    }
+  </script>
+</body>
+</html>

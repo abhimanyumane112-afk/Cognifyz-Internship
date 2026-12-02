@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registered Users</title>
+</head>
+<body style="font-family:system-ui,sans-serif;background:#f4f6fb;margin:0;padding:2rem;">
+  <div style="max-width:800px;margin:0 auto;background:#fff;padding:1.5rem 2rem;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.1);">
+    <h1 style="margin-top:0;">Registered Users (<%= users.length %>)</h1>
+
+    <% if (users.length === 0) { %>
+      <p>No users registered yet.</p>
+    <% } else { %>
+      <div style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;">
+        <thead>
+          <tr style="background:#3b5bdb;color:#fff;text-align:left;">
+            <th style="padding:.6rem;">#</th><th style="padding:.6rem;">Name</th><th style="padding:.6rem;">Email</th>
+            <th style="padding:.6rem;">Phone</th><th style="padding:.6rem;">Age</th><th style="padding:.6rem;">Course</th>
+            <th style="padding:.6rem;">Time</th><th style="padding:.6rem;"></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% users.forEach(u => { %>
+            <tr style="border-bottom:1px solid #e3e6ee;">
+              <td style="padding:.6rem;"><%= u.id %></td>
+              <td style="padding:.6rem;"><%= u.name %></td>
+              <td style="padding:.6rem;"><%= u.email %></td>
+              <td style="padding:.6rem;"><%= u.phone %></td>
+              <td style="padding:.6rem;"><%= u.age %></td>
+              <td style="padding:.6rem;"><%= u.course %></td>
+              <td style="padding:.6rem;"><%= u.registeredAt %></td>
+              <td style="padding:.6rem;">
+                <form action="/users/<%= u.id %>/delete" method="POST" style="margin:0;">
+                  <button style="background:#e03131;color:#fff;border:0;border-radius:4px;padding:.3rem .7rem;cursor:pointer;">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+      </div>
+    <% } %>
+
+    <p><a href="/" style="color:#3b5bdb;">Back to form</a></p>
+  </div>
+</body>
+</html>

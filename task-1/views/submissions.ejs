@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><title>Submissions</title></head>
+<body>
+  <h1>Submissions (<%= submissions.length %>)</h1>
+  <ul>
+    <% submissions.forEach(s => { %>
+      <li><%= s.name %> - <%= s.email %> - <%= s.course %></li>
+    <% }) %>
+  </ul>
+  <a href="/">Back</a>
+</body>
+</html>

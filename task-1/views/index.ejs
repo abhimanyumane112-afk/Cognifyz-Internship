@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><title>Registration</title></head>
+<body>
+  <h1>Registration Form</h1>
+  <form action="/submit" method="POST">
+    <p><label>Name: <input type="text" name="name" required></label></p>
+    <p><label>Email: <input type="email" name="email" required></label></p>
+    <p><label>Age: <input type="number" name="age" min="16" max="100" required></label></p>
+    <p><label>Course:
+      <select name="course" required>
+        <option value="">-- Select --</option>
+        <option>Python Full Stack</option>
+        <option>Web Development</option>
+        <option>Data Science</option>
+      </select>
+    </label></p>
+    <p><label>Message:<br><textarea name="message" rows="4"></textarea></label></p>
+    <button type="submit">Submit</button>
+  </form>
+  <p><a href="/submissions">View submissions</a></p>
+</body>
+</html>

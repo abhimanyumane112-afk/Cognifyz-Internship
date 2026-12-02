@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head><title>Thank You</title></head>
+<body>
+  <h1>Thank you, <%= entry.name %>!</h1>
+  <p>Email: <%= entry.email %></p>
+  <p>Age: <%= entry.age %></p>
+  <p>Course: <%= entry.course %></p>
+  <p>Message: <%= entry.message || '-' %></p>
+  <p>Submitted: <%= entry.time %></p>
+  <a href="/">Back</a>
+</body>
+</html>
