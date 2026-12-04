@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 5 - Student Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="box">
+    <h1>Student Manager</h1>
+
+    <form id="studentForm">
+      <input type="hidden" id="studentId">
+
+      <label>Name</label>
+      <input type="text" id="name">
+
+      <label>Email</label>
+      <input type="text" id="email">
+
+      <label>Course</label>
+      <select id="course">
+        <option value="">-- Select --</option>
+        <option>Python</option>
+        <option>Web Development</option>
+        <option>Data Science</option>
+      </select>
+
+      <p class="error" id="message"></p>
+
+      <button type="submit" id="saveBtn">Add Student</button>
+      <button type="button" id="cancelBtn" class="gray">Cancel</button>
+    </form>
+
+    <h2>All Students</h2>
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Name</th><th>Email</th><th>Course</th><th>Actions</th></tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
