@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 6 - Secure Notes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="box">
+    <h1>Secure Notes</h1>
+
+    
+    <div id="authSection">
+      <h2 id="authTitle">Login</h2>
+      <form id="authForm">
+        <div id="nameRow">
+          <label>Name</label>
+          <input type="text" id="name">
+        </div>
+        <label>Email</label>
+        <input type="text" id="email">
+        <label>Password</label>
+        <input type="password" id="password">
+        <p class="error" id="authMessage"></p>
+        <button type="submit" id="authBtn">Login</button>
+      </form>
+      <p><a href="#" id="switchLink">New user? Register here</a></p>
+    </div>
+
+   
+    <div id="notesSection">
+      <p>Hello, <b id="userName"></b> <button id="logoutBtn" class="gray small">Logout</button></p>
+
+      <form id="noteForm">
+        <input type="hidden" id="noteId">
+        <label>Title</label>
+        <input type="text" id="title">
+        <label>Content</label>
+        <textarea id="content" rows="3"></textarea>
+        <p class="error" id="noteMessage"></p>
+        <button type="submit" id="noteBtn">Add Note</button>
+        <button type="button" id="cancelBtn" class="gray">Cancel</button>
+      </form>
+
+      <h2>My Notes</h2>
+      <div id="notesList"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
