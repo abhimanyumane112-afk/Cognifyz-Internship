@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 4</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Menu -->
+  <div class="menu">
+    <a href="#home">Home</a>
+    <a href="#signup">Sign Up</a>
+    <a href="#tasks">My Tasks</a>
+  </div>
+
+  <!-- Page 1: Home -->
+  <div id="home" class="page">
+    <h1>Welcome</h1>
+    <p>This is client-side routing. The page does not reload when you click the menu.</p>
+  </div>
+
+  <!-- Page 2: Sign Up -->
+  <div id="signup" class="page">
+    <h1>Sign Up</h1>
+    <form id="signupForm">
+      <label>Username</label>
+      <input type="text" id="username">
+      <p class="error" id="usernameError"></p>
+
+      <label>Email</label>
+      <input type="text" id="email">
+      <p class="error" id="emailError"></p>
+
+      <label>Password</label>
+      <input type="password" id="password">
+      <div class="bar"><div id="strengthBar"></div></div>
+      <p id="strengthText"></p>
+      <p class="error" id="passwordError"></p>
+
+      <label>Confirm Password</label>
+      <input type="password" id="confirm">
+      <p class="error" id="confirmError"></p>
+
+      <button type="submit">Register</button>
+      <p class="success" id="successMessage"></p>
+    </form>
+  </div>
+
+  <!-- Page 3: Tasks -->
+  <div id="tasks" class="page">
+    <h1>My Tasks</h1>
+    <input type="text" id="taskInput" placeholder="Enter a task">
+    <button id="addBtn">Add</button>
+    <p class="error" id="taskError"></p>
+    <ul id="taskList"></ul>
+    <p id="taskCount"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
