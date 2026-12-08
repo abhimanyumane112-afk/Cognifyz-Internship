@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 7 - External APIs</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="box">
+    <h1>External API Dashboard</h1>
+
+    <!-- OAuth login -->
+    <div id="loginArea" class="card"></div>
+
+    <!-- GitHub profile -->
+    <div class="card">
+      <h2>GitHub Profile</h2>
+      <input type="text" id="githubInput" placeholder="GitHub username">
+      <button id="githubBtn">Search</button>
+      <p class="error" id="githubError"></p>
+      <div id="githubResult"></div>
+    </div>
+
+    <!-- Weather -->
+    <div class="card">
+      <h2>Weather</h2>
+      <input type="text" id="cityInput" placeholder="City name, for example Pune">
+      <button id="weatherBtn">Search</button>
+      <p class="error" id="weatherError"></p>
+      <div id="weatherResult"></div>
+    </div>
+
+    <p id="limitInfo" class="info"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
